@@ -2,6 +2,8 @@
 
 Send links from your Android phone straight to your [MeTube](https://github.com/alexta69/metube) server with the Share button.
 
+> **New:** MeTube share is brand new and still being tested, so expect a few rough edges. Bug reports, ideas and feedback are very welcome: please [open an issue](../../issues).
+
 ## What it does
 
 - Adds **Send to MeTube** to Android's Share menu. Share a video link from YouTube, X or any other app and it's sent to MeTube in the background.
