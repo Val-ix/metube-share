@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <TextView android:id="@+id/status"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="18sp" android:paddingBottom="16dp" />
+
+        <Button android:id="@+id/sendClip"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Send clipboard link" />
+
+        <Button android:id="@+id/retry"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Resend queued links" />
+
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="20dp" android:text="Queued (not sent yet)"
+            android:textStyle="bold" />
+        <TextView android:id="@+id/queue"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textIsSelectable="true" />
+
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="20dp" android:text="Recent"
+            android:textStyle="bold" />
+        <TextView android:id="@+id/history"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textIsSelectable="true" />
+
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="20dp" android:text="MeTube address"
+            android:textStyle="bold" />
+        <EditText android:id="@+id/server"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="textUri" android:singleLine="true"
+            android:hint="http://192.168.1.20:8081" />
+        <Button android:id="@+id/save"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Save address" />
+
+        <Button android:id="@+id/about"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:text="About" />
+    </LinearLayout>
+</ScrollView>

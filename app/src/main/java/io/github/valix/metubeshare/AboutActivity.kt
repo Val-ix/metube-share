@@ -1,0 +1,34 @@
+package io.github.valix.metubeshare
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.TextView
+
+/** Version, how to use it, and what changed in each version. */
+class AboutActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_about)
+        val version = packageManager.getPackageInfo(packageName, 0).versionName
+        findViewById<TextView>(R.id.version).text = "Version $version"
+        val (latest, items) = CHANGES.first()
+        findViewById<TextView>(R.id.latestTitle).text = "What's new in $latest"
+        findViewById<TextView>(R.id.latest).text = items.joinToString("\n") { "• $it" }
+        findViewById<TextView>(R.id.earlier).text = CHANGES.drop(1).joinToString("\n\n") { (v, list) ->
+            "$v\n" + list.joinToString("\n") { "• $it" }
+        }
+    }
+
+    companion object {
+        /** Newest first. Add a line here with every version. */
+        val CHANGES = listOf(
+            "1.2" to listOf("About page with the version and what changed", "Original red icon back"),
+            "1.1" to listOf("Icon matched to Clean phone"),
+            "1.0" to listOf(
+                "Send to MeTube from the share menu",
+                "Opening the app sends a link copied to the clipboard",
+                "Links that can't be sent wait in a queue and go when the phone is back on Wi-Fi",
+                "List of recent links"),
+        )
+    }
+}
