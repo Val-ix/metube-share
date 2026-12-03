@@ -11,6 +11,7 @@ Send links from your Android phone straight to your [MeTube](https://github.com/
 - **Away from home?** Links that can't reach MeTube are kept in a queue and sent automatically when you're back on Wi-Fi.
 - Tidies links before sending: X/Twitter links lose their tracking bits, other sites keep what they need.
 - Shows the queue and the last 30 links sent.
+- **Server page:** see what MeTube is downloading right now (progress, speed, time left), which downloads failed and why, with **Retry**, **Remove** and **Retry all**, plus recently finished downloads. Refreshes every few seconds while open.
 
 ## Install
 

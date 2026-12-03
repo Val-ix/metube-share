@@ -28,6 +28,11 @@
             android:label="About" />
 
         <activity
+            android:name=".ServerActivity"
+            android:exported="false"
+            android:label="MeTube server" />
+
+        <activity
             android:name=".ShareActivity"
             android:excludeFromRecents="true"
             android:exported="true"

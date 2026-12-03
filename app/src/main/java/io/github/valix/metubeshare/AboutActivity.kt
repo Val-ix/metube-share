@@ -22,6 +22,10 @@ class AboutActivity : Activity() {
     companion object {
         /** Newest first. Add a line here with every version. */
         val CHANGES = listOf(
+            "1.3" to listOf(
+                "Server page: see what MeTube is downloading now, with progress and speed",
+                "Failed downloads listed with the reason, plus Retry, Remove and Retry all",
+                "Recently finished downloads"),
             "1.2" to listOf("About page with the version and what changed", "Original red icon back"),
             "1.1" to listOf("Icon matched to Clean phone"),
             "1.0" to listOf(

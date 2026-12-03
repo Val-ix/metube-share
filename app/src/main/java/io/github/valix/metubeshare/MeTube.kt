@@ -140,6 +140,49 @@ object MeTube {
         hFile(ctx).writeText(lines.joinToString("") { it + "\n" })
     }
 
+    class ServerHistory(val queue: List<JSONObject>, val pending: List<JSONObject>, val done: List<JSONObject>)
+
+    /** GET /history: what the server is downloading, waiting on, and has finished or failed. Throws if unreachable. */
+    fun serverHistory(ctx: Context): ServerHistory {
+        val json = JSONObject(call(ctx, "GET", "/history", null))
+        fun list(k: String) = json.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } } ?: emptyList()
+        return ServerHistory(list("queue"), list("pending"), list("done"))
+    }
+
+    /** Re-queue a failed download, then drop its failed entry (as MeTube's own UI does). Null = ok, else the error. */
+    fun retryFailed(ctx: Context, url: String): String? {
+        val r = runCatching { JSONObject(call(ctx, "POST", "/retry", JSONObject().put("id", url).toString())) }
+            .getOrElse { return it.javaClass.simpleName }
+        if (r.optString("status") != "ok") return r.optString("msg").ifBlank { "retry refused" }
+        removeDone(ctx, url)
+        return null
+    }
+
+    /** Remove a finished/failed entry from the server's list (the file, if any, is kept). */
+    fun removeDone(ctx: Context, url: String): String? = runCatching {
+        call(ctx, "POST", "/delete", JSONObject().put("ids", org.json.JSONArray().put(url)).put("where", "done").toString()); null
+    }.getOrElse { it.javaClass.simpleName }
+
+    private fun call(ctx: Context, method: String, path: String, body: String?): String {
+        val conn = (URL(server(ctx) + path).openConnection() as HttpURLConnection)
+        try {
+            conn.connectTimeout = 5000
+            conn.readTimeout = 30000
+            conn.requestMethod = method
+            if (body != null) {
+                conn.doOutput = true
+                conn.setRequestProperty("Content-Type", "application/json")
+                conn.outputStream.use { it.write(body.toByteArray()) }
+            }
+            val code = conn.responseCode
+            val text = (if (code < 400) conn.inputStream else conn.errorStream)?.bufferedReader()?.use { it.readText() } ?: ""
+            if (code >= 400) throw java.io.IOException("HTTP $code $text".take(200))
+            return text
+        } finally {
+            conn.disconnect()
+        }
+    }
+
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("metube", Context.MODE_PRIVATE)
     private fun qFile(ctx: Context) = File(ctx.filesDir, "queue.txt")
     private fun hFile(ctx: Context) = File(ctx.filesDir, "history.txt")

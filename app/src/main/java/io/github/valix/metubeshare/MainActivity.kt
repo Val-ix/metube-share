@@ -29,6 +29,9 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.about).setOnClickListener {
             startActivity(android.content.Intent(this, AboutActivity::class.java))
         }
+        findViewById<Button>(R.id.serverView).setOnClickListener {
+            startActivity(android.content.Intent(this, ServerActivity::class.java))
+        }
         findViewById<Button>(R.id.sendClip).setOnClickListener { sendClipboard(force = true) }
         findViewById<Button>(R.id.retry).setOnClickListener {
             status.text = "Resending…"

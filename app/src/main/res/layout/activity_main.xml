@@ -14,6 +14,10 @@
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="Send clipboard link" />
 
+        <Button android:id="@+id/serverView"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Server: downloads &amp; failed" />
+
         <Button android:id="@+id/retry"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="Resend queued links" />
