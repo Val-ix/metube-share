@@ -11,6 +11,7 @@ class AboutActivity : Activity() {
         setContentView(R.layout.activity_about)
         val version = packageManager.getPackageInfo(packageName, 0).versionName
         findViewById<TextView>(R.id.version).text = "Version $version"
+        UpdateCheck.attach(this, findViewById(R.id.checkUpdates), findViewById(R.id.updateResult), findViewById(R.id.download))
         val (latest, items) = CHANGES.first()
         findViewById<TextView>(R.id.latestTitle).text = "What's new in $latest"
         findViewById<TextView>(R.id.latest).text = items.joinToString("\n") { "• $it" }
@@ -22,6 +23,7 @@ class AboutActivity : Activity() {
     companion object {
         /** Newest first. Add a line here with every version. */
         val CHANGES = listOf(
+            "1.4" to listOf("About: Check for updates asks GitHub for the newest version and offers a Download button"),
             "1.3" to listOf(
                 "Server page: see what MeTube is downloading now, with progress and speed",
                 "Failed downloads listed with the reason, plus Retry, Remove and Retry all",

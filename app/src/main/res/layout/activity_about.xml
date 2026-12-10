@@ -17,6 +17,16 @@
             android:paddingTop="12dp" android:textSize="15sp" android:lineSpacingExtra="4dp"
             android:text="Sends video links to your MeTube server to download.\n• Share a link and pick Send to MeTube, or copy a link and open this app.\n• Away from home, links wait in the queue and go once the phone is back on Wi-Fi.\n• Links only go to the MeTube address set on the main screen." />
 
+        <Button android:id="@+id/checkUpdates"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="Check for updates" />
+        <TextView android:id="@+id/updateResult"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="15sp" android:visibility="gone" />
+        <Button android:id="@+id/download"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:visibility="gone" />
+
         <TextView android:id="@+id/latestTitle"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:paddingTop="24dp" android:paddingBottom="8dp" android:textSize="20sp" android:textStyle="bold" />
