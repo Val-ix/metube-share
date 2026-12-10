@@ -12,7 +12,7 @@ Send links from your Android phone straight to your [MeTube](https://github.com/
 - Tidies links before sending: X/Twitter links lose their tracking bits, other sites keep what they need.
 - Shows the queue and the last 30 links sent.
 - **Server page:** see what MeTube is downloading right now (progress, speed, time left), which downloads failed and why, with **Retry**, **Remove** and **Retry all**, plus recently finished downloads. Refreshes every few seconds while open.
-- **Check for updates** on the About page asks GitHub for the newest release and offers a Download button.
+- **Check for updates** on the About page asks GitHub for the newest release and offers a Download button. Once a week it checks by itself and sends a notification when there is a new version (switch it off on the About page).
 
 ## Install
 
@@ -24,7 +24,7 @@ Needs Android 8 or later.
 
 ## Privacy
 
-MeTube share only talks to the MeTube address you type in, plus GitHub when you tap **Check for updates**. No ads, analytics or tracking. MeTube is usually plain `http://` on a home network, so the app allows unencrypted connections.
+MeTube share only talks to the MeTube address you type in, plus GitHub to look for a new version of the app. No ads, analytics or tracking. MeTube is usually plain `http://` on a home network, so the app allows unencrypted connections.
 
 ## Build
 

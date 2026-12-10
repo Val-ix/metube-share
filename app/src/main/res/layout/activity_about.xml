@@ -26,6 +26,10 @@
         <Button android:id="@+id/download"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:visibility="gone" />
+        <Switch android:id="@+id/notifyUpdates"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:textSize="15sp"
+            android:text="Tell me about new versions (checks GitHub once a week)" />
 
         <TextView android:id="@+id/latestTitle"
             android:layout_width="match_parent" android:layout_height="wrap_content"

@@ -19,6 +19,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        UpdateCheck.ensure(this)
         status = findViewById(R.id.status)
         val server = findViewById<EditText>(R.id.server)
         server.setText(MeTube.server(this))
